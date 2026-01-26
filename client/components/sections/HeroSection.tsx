@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { MoveRight, MapPin, Wifi, Zap } from "lucide-react";
 import { motion } from "framer-motion";
 import { BookingModal } from '@/components/sections/BookingModal';
+import Link from "next/link";
 import Image from "next/image";
 
 export function HeroSection() {
@@ -54,9 +55,11 @@ export function HeroSection() {
                                 Book Your Space
                             </Button>
                         </BookingModal>
-                        <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-secondary/50">
-                            Explore Amenities
-                        </Button>
+                        <Link href="/fashion-lab">
+                            <Button size="lg" variant="outline" className="h-14 px-8 text-lg rounded-full border-2 hover:bg-primary/50">
+                                Explore Our Fashion Lab
+                            </Button>
+                        </Link>
                     </motion.div>
                 </div>
 

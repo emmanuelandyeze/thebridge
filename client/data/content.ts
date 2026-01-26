@@ -58,8 +58,6 @@ export const pricingCategories = [
         badge: 'Popular',
       },
       {
-        name: '2 Months Bundle', // Inferred from "2 times Monthly"
-        price: '₦35,000', // Wait, 35k for 2 months? That's cheaper than 1 month. Maybe it means "2 days a week monthly"? Or "2 times access per month"? Or "Bi-monthly"? 
         // "2 times Monthly" price 35k. "3 times Monthly" price 45k. 
         // 65k is full month.
         // It likely means "2 Days per Week Monthly" or just "2 Accesses per Month" (too expensive).
