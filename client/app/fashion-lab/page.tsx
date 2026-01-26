@@ -5,7 +5,7 @@ import { MoveLeft, Scissors, Briefcase, Users2, Calendar, Lightbulb, GraduationC
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +13,15 @@ import { Textarea } from "@/components/ui/textarea";
 
 export default function FashionLabPage() {
     const [openModal, setOpenModal] = useState<"hiring" | "work" | null>(null);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     return (
         <main className="min-h-screen bg-black text-white selection:bg-purple-500/30 font-sans">
@@ -22,8 +31,8 @@ export default function FashionLabPage() {
                 type={openModal}
             />
             {/* Custom Navigation */}
-            <nav className="fixed top-0 w-full z-50 px-6 py-6 flex justify-between items-center bg-gradient-to-b from-black/80 to-transparent backdrop-blur-[2px]">
-                <Link href="/" className="group inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full border border-white/10">
+            <nav className={`fixed top-0 w-full z-50 px-6 py-4 flex justify-between items-center transition-all duration-300 ${isScrolled ? 'bg-black/90 border-b border-white/10 py-4' : 'bg-gradient-to-b from-black/80 to-transparent py-6'}`}>
+                <Link href="/" className="group inline-flex items-center gap-2 text-white/70 hover:text-white transition-colors bg-white/5 hover:bg-white/10 px-4 py-2 rounded-full border border-white/10 backdrop-blur-sm">
                     <MoveLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
                     <span className="text-sm font-medium">Back to Main</span>
                 </Link>
@@ -97,7 +106,7 @@ export default function FashionLabPage() {
                             <h2 className="text-5xl md:text-7xl font-bold mb-2">The Lab</h2>
                             <p className="text-gray-400 text-lg">Industrial-grade infrastructure for your craft.</p>
                         </div>
-                        <Button variant="outline" className="hidden md:flex border-white/20 text-white hover:bg-white/10 rounded-full">
+                        <Button className="rounded-full bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg w-full md:w-auto">
                             View Equipment List
                         </Button>
                     </div>
@@ -134,21 +143,21 @@ export default function FashionLabPage() {
             </section>
 
             {/* The Academy - Dark Card List */}
-            <section id="academy" className="py-32 bg-gray-950">
+            <section id="academy" className="py-20 md:py-32 bg-gray-950">
                 <div className="container px-4 mx-auto">
-                    <div className="grid md:grid-cols-2 gap-16">
-                        <div className="sticky top-32 h-fit">
+                    <div className="grid md:grid-cols-2 gap-12 md:gap-16">
+                        <div className="md:sticky md:top-32 h-fit mb-12 md:mb-0">
                             <span className="text-purple-500 font-mono text-sm tracking-widest uppercase mb-4 block">The Academy</span>
-                            <h2 className="text-5xl md:text-6xl font-bold mb-6">Master the Business of Fashion.</h2>
-                            <p className="text-xl text-gray-400 mb-8 max-w-md">
+                            <h2 className="text-3xl md:text-6xl font-bold mb-6">Master the Business of Fashion.</h2>
+                            <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-md">
                                 From couture finishing to digital fashion, our curriculum is designed by industry veterans to make you market-ready.
                             </p>
-                            <Button className="rounded-full bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg">
+                            <Button className="rounded-full bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg w-full md:w-auto">
                                 View Full Curriculum
                             </Button>
                         </div>
 
-                        <div className="space-y-4">
+                        <div className="space-y-8 md:space-y-4">
                             <AcademyCard
                                 number="01"
                                 title="Pattern Making Masterclass"
@@ -173,24 +182,24 @@ export default function FashionLabPage() {
             </section>
 
             {/* The Bridge Program - High Impact Section */}
-            <section id="bridge-program" className="py-32 bg-gradient-to-b from-gray-950 to-black relative overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-purple-600/10 blur-[150px] rounded-full -z-0" />
+            <section id="bridge-program" className="py-20 md:py-32 bg-black relative overflow-hidden">
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-purple-600/10 blur-[100px] md:blur-[150px] rounded-full -z-0" />
                 <div className="container px-4 mx-auto relative z-10">
-                    <div className="bg-white/5 border border-white/10 rounded-[3rem] p-8 md:p-16 flex flex-col md:flex-row items-center gap-12">
-                        <div className="flex-1">
+                    <div className="bg-white/5 border border-white/10 rounded-3xl md:rounded-[3rem] p-6 md:p-16 flex flex-col md:flex-row items-center gap-10 md:gap-12">
+                        <div className="flex-1 text-center md:text-left">
                             <span className="text-purple-500 font-mono text-sm tracking-widest uppercase mb-4 block">Flagship Initiative</span>
-                            <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">The Bridge <br />Program.</h2>
-                            <p className="text-xl text-gray-400 mb-8 max-w-lg">
+                            <h2 className="text-3xl md:text-6xl font-bold mb-6 leading-tight">The Bridge <br className="hidden md:block" />Program.</h2>
+                            <p className="text-lg md:text-xl text-gray-400 mb-8 max-w-lg mx-auto md:mx-0">
                                 An intensive certification program designed to equip the next generation of fashion founders with management skills and industry connections.
                             </p>
                             <Link href="/fashion-lab/bridge-program">
-                                <Button size="lg" className="rounded-full bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg group">
+                                <Button size="lg" className="rounded-full bg-white text-black hover:bg-gray-200 px-8 py-6 text-lg group w-full md:w-auto">
                                     Learn More & Apply
                                     <ArrowUpRight className="ml-2 w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                                 </Button>
                             </Link>
                         </div>
-                        <div className="flex-1 relative w-full aspect-square md:aspect-auto md:h-[400px] rounded-3xl overflow-hidden shadow-2xl">
+                        <div className="flex-1 relative w-full aspect-[4/3] md:aspect-auto md:h-[400px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl">
                             <Image src="/landing.jpg" alt="The Bridge Program" fill className="object-cover" />
                             <div className="absolute inset-0 bg-black/20" />
                         </div>
